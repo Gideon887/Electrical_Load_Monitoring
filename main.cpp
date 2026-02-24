@@ -4,7 +4,7 @@
 
 using namespace std;
 class Appliance {
-    private;
+    private:
         string name;
         double power;
         double hours;
@@ -27,8 +27,42 @@ class Appliance {
             cout << "Energy: " << calculateEnergy() << " kWh\n";
         }
 }
+int main(){
 
-int main() {
-    cout <<"Electrical Load Monitoring System" << endl;
+    vector<Appliance> appliances;
+    int choice;
+    do {
+       cout << "\n1. Register Appliance\n";
+       cout << "2. Display Appliances\n";
+       cout << "0. Exit\n";
+       cout << "Enter your choice: ";
+       cin >> choice;
+       switch(choice) {
+           case 1: {
+               string name;
+               double power, hours;
+               cout << "Enter appliance name: ";
+               cin >> name;
+               cout << "Enter power (w): ";
+               cin >> power;
+               cout << "Enter usage hours: ";
+               cin >> hours;
+               Appliances app(name, power, hours);
+               appliances.push_back(app);
+               break;
+           }
+           case 2: {
+               for (int i =0; i < appliances.size(); i++) {
+                appliances[i].display();
+               }
+               break;
+           }
+           case 0:
+              cout << "Exiting...\n";
+               break;
+           default:
+              cout << "Invalid choice\n";
+       }
+    } while(choice != 0);
     return 0;
 }
