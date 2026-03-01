@@ -49,13 +49,26 @@ int main(){
                double power, hours;
                cout << "Enter appliance name: ";
                cin >> name;
+               if (name.empty()){
+                cout << "Name cannot be empty!\n";
+                break;
+               }
                cout << "Enter power (w): ";
                cin >> power;
+               if (power <=0){
+                cout << "power must be greater than zero!\n";
+                break;
+               }
                cout << "Enter usage hours: ";
                cin >> hours;
+               if (hours < 0 || hours > 24){
+                cout << "Usage hours must be between 0 and 24!\n";
+                break;
+               }
                cout <<"4.calculate bill\n";
                Appliances app(name, power, hours);
                appliances.push_back(app);
+               cout << "appliance added successfully!\n";
                break;
            }
            case 2: {
