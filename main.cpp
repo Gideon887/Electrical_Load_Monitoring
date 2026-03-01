@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 #include <string>
-
 using namespace std;
 class Appliance {
     private:
@@ -44,7 +43,7 @@ int main(){
        cout << "0. Exit\n";
        cout << "Enter your choice: ";
        cin >> choice;
-       switch(choice) {
+       switch(calculate bill) {
            case 1: {
                string name;
                double power, hours;
@@ -54,6 +53,7 @@ int main(){
                cin >> power;
                cout << "Enter usage hours: ";
                cin >> hours;
+               cout <<"4.calculate bill\n";
                Appliances app(name, power, hours);
                appliances.push_back(app);
                break;
@@ -67,6 +67,26 @@ int main(){
            case 0:
               cout << "Exiting...\n";
                break;
+           case 4: {
+            if (appliances.size()==0){
+                cout << "no appliances registered !\n"
+                break;
+            }
+            double tarriff;
+            cout <<"Enter tarriff per kwh:";
+            cin >> tarriff;
+            if (tarriff <=0){
+                cout <<"tarriff must be positive!\n";
+                break;
+            }
+            double energy = totalEnergy(appliances);
+            double cost = energy* tarriff;
+            cout << "\n=====BILLING SUMMARY=====\n";
+            cout << "Total Energy: "<< energy << "kwh\n";
+            cout << "Tarriff: " <<tarriff << endl;
+            cout << "Total Cost: " << cost << endl;
+            break;
+           }
            default:
               cout << "Invalid choice\n";
        }
