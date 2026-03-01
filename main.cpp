@@ -27,6 +27,13 @@ class Appliance {
             cout << "Energy: " << calculateEnergy() << " kWh\n";
         }
 }
+ double calculateTotalEnergy(vector<Appliance> &appliances) {
+    double total = 0;
+    for (int i = 0; i < appliances.size(); i++) {
+        total += appliances[i].calculateEnergy();
+    }
+    return total;
+}
 int main(){
 
     vector<Appliance> appliances;
