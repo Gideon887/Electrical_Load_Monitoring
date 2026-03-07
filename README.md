@@ -1,4 +1,4 @@
-# Ele# Electrical Load Monitoring System
+## Electrical Load Monitoring System
 
 This is a C++ console application that allows users to manage household electrical appliances and monitor their energy consumption. The program calculates daily electricity usage and can also estimate the total electricity cost based on a user-defined tariff.
 
