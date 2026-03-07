@@ -105,7 +105,7 @@ It was developed step-by-step, gradually adding features such as file storage, b
   ......
   ## Author
   Ahiamadzi Gideon
-
+C++ Electrical Load Monitoring System Project 
 
 
 
